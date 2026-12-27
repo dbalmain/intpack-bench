@@ -84,6 +84,8 @@
 
       devShells = forAll (pkgs: {
         default = pkgs.mkShell {
+          # Stop generic Linux binaries from running through the host's nix-ld.
+          NIX_LD = "/nix-ld-disabled";
           packages = with pkgs; [ cargo rustc clippy rustfmt rust-analyzer util-linux ];
           nativeBuildInputs = [ (cmakeForCargo pkgs) pkgs.stdenv.cc ];
           RUSTFLAGS = "-C target-cpu=native";
